@@ -1,0 +1,19 @@
+{
+  "id": "FR",
+  "name": "France",
+  "description": "French national public holidays (jours fériés), mainland France.",
+  "author": "Work Apps Scheduler",
+  "holidays": [
+    { "name": "Jour de l'an", "date": "01-01" },
+    { "name": "Lundi de Pâques", "easter": 1 },
+    { "name": "Fête du Travail", "date": "05-01" },
+    { "name": "Victoire 1945", "date": "05-08" },
+    { "name": "Ascension", "easter": 39 },
+    { "name": "Lundi de Pentecôte", "easter": 50 },
+    { "name": "Fête nationale", "date": "07-14" },
+    { "name": "Assomption", "date": "08-15" },
+    { "name": "Toussaint", "date": "11-01" },
+    { "name": "Armistice 1918", "date": "11-11" },
+    { "name": "Noël", "date": "12-25" }
+  ]
+}

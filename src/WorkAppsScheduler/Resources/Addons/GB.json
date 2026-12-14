@@ -1,0 +1,16 @@
+{
+  "id": "GB",
+  "name": "United Kingdom (England and Wales)",
+  "description": "Bank holidays in England and Wales, with substitute days when a holiday falls on a weekend. One-off bank holidays are not included.",
+  "author": "Work Apps Scheduler",
+  "holidays": [
+    { "name": "New Year's Day", "date": "01-01", "observed": "substitute" },
+    { "name": "Good Friday", "easter": -2 },
+    { "name": "Easter Monday", "easter": 1 },
+    { "name": "Early May bank holiday", "month": 5, "weekday": "Monday", "nth": 1 },
+    { "name": "Spring bank holiday", "month": 5, "weekday": "Monday", "nth": -1 },
+    { "name": "Summer bank holiday", "month": 8, "weekday": "Monday", "nth": -1 },
+    { "name": "Christmas Day", "date": "12-25", "observed": "substitute" },
+    { "name": "Boxing Day", "date": "12-26", "observed": "substitute" }
+  ]
+}

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET Framework 4.8 ships with Windows 10/11: the exe runs anywhere with nothing to install -->
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>WorkAppsScheduler</AssemblyName>
+    <RootNamespace>WorkAppsScheduler</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Product>Work Apps Scheduler</Product>
+    <Authors>Alessio Tudisco</Authors>
+    <Company>LightDestory</Company>
+    <Version>1.0.0</Version>
+    <DebugType>none</DebugType>
+    <!-- No .exe.config next to the exe: a single file to carry around -->
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <!-- The startup script is embedded in the exe and written out on install -->
+    <EmbeddedResource Include="..\..\script\StartWorkApps.ps1" LogicalName="StartWorkApps.ps1" Link="Resources\StartWorkApps.ps1" />
+    <!-- Built-in holiday add-ons (more can be imported as JSON files) -->
+    <EmbeddedResource Include="Resources\Addons\*.json" LogicalName="Addons.%(Filename).json" />
+    <!-- UI languages: one file per language, named after its two-letter code -->
+    <EmbeddedResource Include="Resources\Lang\*.json" LogicalName="Lang.%(Filename).json" />
+    <!-- Apps that need a specific command or arguments (start minimized...), and the default startup apps -->
+    <EmbeddedResource Include="Resources\KnownApps.json" LogicalName="KnownApps.json" />
+  </ItemGroup>
+
+</Project>

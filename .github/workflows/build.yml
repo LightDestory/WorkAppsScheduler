@@ -1,0 +1,42 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+    # Build only when the app or the script changes
+    paths:
+      - 'src/**'
+      - 'script/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Debug build
+    # WPF on .NET Framework 4.8: needs Windows and the 4.8 targeting pack, which this image has
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up the .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Build (Debug)
+        run: dotnet build src/WorkAppsScheduler/WorkAppsScheduler.csproj -c Debug -nologo
+
+      - name: Upload the exe
+        uses: actions/upload-artifact@v7
+        with:
+          name: WorkAppsScheduler-debug-${{ github.run_number }}
+          path: src/WorkAppsScheduler/bin/Debug/net48/WorkAppsScheduler.exe
+          if-no-files-found: error

@@ -1,0 +1,65 @@
+{
+  "id": "DE",
+  "name": "Germany",
+  "description": "German nationwide public holidays, plus the extra holidays of each federal state.",
+  "author": "Work Apps Scheduler",
+  "regionLabel": "Federal state",
+  "holidays": [
+    { "name": "Neujahr", "date": "01-01" },
+    { "name": "Karfreitag", "easter": -2 },
+    { "name": "Ostermontag", "easter": 1 },
+    { "name": "Tag der Arbeit", "date": "05-01" },
+    { "name": "Christi Himmelfahrt", "easter": 39 },
+    { "name": "Pfingstmontag", "easter": 50 },
+    { "name": "Tag der Deutschen Einheit", "date": "10-03" },
+    { "name": "1. Weihnachtstag", "date": "12-25" },
+    { "name": "2. Weihnachtstag", "date": "12-26" }
+  ],
+  "regions": [
+    { "name": "Baden-Württemberg", "holidays": [
+      { "name": "Heilige Drei Könige", "date": "01-06" },
+      { "name": "Fronleichnam", "easter": 60 },
+      { "name": "Allerheiligen", "date": "11-01" } ] },
+    { "name": "Bayern", "note": "Mariä Himmelfahrt only in mainly Catholic communities", "holidays": [
+      { "name": "Heilige Drei Könige", "date": "01-06" },
+      { "name": "Fronleichnam", "easter": 60 },
+      { "name": "Mariä Himmelfahrt", "date": "08-15" },
+      { "name": "Allerheiligen", "date": "11-01" } ] },
+    { "name": "Berlin", "holidays": [
+      { "name": "Internationaler Frauentag", "date": "03-08", "from": 2019 } ] },
+    { "name": "Brandenburg", "holidays": [
+      { "name": "Reformationstag", "date": "10-31" } ] },
+    { "name": "Bremen", "holidays": [
+      { "name": "Reformationstag", "date": "10-31", "from": 2018 } ] },
+    { "name": "Hamburg", "holidays": [
+      { "name": "Reformationstag", "date": "10-31", "from": 2018 } ] },
+    { "name": "Hessen", "holidays": [
+      { "name": "Fronleichnam", "easter": 60 } ] },
+    { "name": "Mecklenburg-Vorpommern", "holidays": [
+      { "name": "Internationaler Frauentag", "date": "03-08", "from": 2023 },
+      { "name": "Reformationstag", "date": "10-31" } ] },
+    { "name": "Niedersachsen", "holidays": [
+      { "name": "Reformationstag", "date": "10-31", "from": 2018 } ] },
+    { "name": "Nordrhein-Westfalen", "holidays": [
+      { "name": "Fronleichnam", "easter": 60 },
+      { "name": "Allerheiligen", "date": "11-01" } ] },
+    { "name": "Rheinland-Pfalz", "holidays": [
+      { "name": "Fronleichnam", "easter": 60 },
+      { "name": "Allerheiligen", "date": "11-01" } ] },
+    { "name": "Saarland", "holidays": [
+      { "name": "Fronleichnam", "easter": 60 },
+      { "name": "Mariä Himmelfahrt", "date": "08-15" },
+      { "name": "Allerheiligen", "date": "11-01" } ] },
+    { "name": "Sachsen", "holidays": [
+      { "name": "Reformationstag", "date": "10-31" },
+      { "name": "Buß- und Bettag", "weekday": "Wednesday", "before": "11-23" } ] },
+    { "name": "Sachsen-Anhalt", "holidays": [
+      { "name": "Heilige Drei Könige", "date": "01-06" },
+      { "name": "Reformationstag", "date": "10-31" } ] },
+    { "name": "Schleswig-Holstein", "holidays": [
+      { "name": "Reformationstag", "date": "10-31", "from": 2018 } ] },
+    { "name": "Thüringen", "holidays": [
+      { "name": "Weltkindertag", "date": "09-20", "from": 2019 },
+      { "name": "Reformationstag", "date": "10-31" } ] }
+  ]
+}

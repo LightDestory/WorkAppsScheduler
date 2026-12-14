@@ -1,0 +1,19 @@
+{
+  "id": "US",
+  "name": "United States (federal)",
+  "description": "US federal holidays. A holiday on Saturday is observed on Friday, on Sunday on Monday.",
+  "author": "Work Apps Scheduler",
+  "holidays": [
+    { "name": "New Year's Day", "date": "01-01", "observed": "nearest" },
+    { "name": "Martin Luther King Jr. Day", "month": 1, "weekday": "Monday", "nth": 3 },
+    { "name": "Washington's Birthday", "month": 2, "weekday": "Monday", "nth": 3 },
+    { "name": "Memorial Day", "month": 5, "weekday": "Monday", "nth": -1 },
+    { "name": "Juneteenth", "date": "06-19", "from": 2021, "observed": "nearest" },
+    { "name": "Independence Day", "date": "07-04", "observed": "nearest" },
+    { "name": "Labor Day", "month": 9, "weekday": "Monday", "nth": 1 },
+    { "name": "Columbus Day", "month": 10, "weekday": "Monday", "nth": 2 },
+    { "name": "Veterans Day", "date": "11-11", "observed": "nearest" },
+    { "name": "Thanksgiving Day", "month": 11, "weekday": "Thursday", "nth": 4 },
+    { "name": "Christmas Day", "date": "12-25", "observed": "nearest" }
+  ]
+}

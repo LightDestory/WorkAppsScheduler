@@ -1,0 +1,18 @@
+{
+  "id": "ES",
+  "name": "Spain",
+  "description": "Spanish national public holidays. Regions and towns add their own days: add them as extra days off.",
+  "author": "Work Apps Scheduler",
+  "holidays": [
+    { "name": "Año Nuevo", "date": "01-01" },
+    { "name": "Epifanía del Señor", "date": "01-06" },
+    { "name": "Viernes Santo", "easter": -2 },
+    { "name": "Fiesta del Trabajo", "date": "05-01" },
+    { "name": "Asunción de la Virgen", "date": "08-15" },
+    { "name": "Fiesta Nacional de España", "date": "10-12" },
+    { "name": "Todos los Santos", "date": "11-01" },
+    { "name": "Día de la Constitución", "date": "12-06" },
+    { "name": "Inmaculada Concepción", "date": "12-08" },
+    { "name": "Navidad", "date": "12-25" }
+  ]
+}
