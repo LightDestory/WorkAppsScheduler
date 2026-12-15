@@ -192,6 +192,8 @@
   "AppNameHint": "For example: Outlook",
   "AppProgram": "Program",
   "AppArgs": "Arguments",
+  "AppMinimized": "Force start minimized",
+  "AppMinimizedHint": "Useful when the program has no startup option of its own to start minimized or in the notification area (tray).",
   "Optional": "Optional",
   "Browse": "Browse...",
   "ProgramFilter": "Programs and shortcuts",

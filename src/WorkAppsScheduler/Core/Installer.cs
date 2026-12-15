@@ -178,7 +178,8 @@ Register-ScheduledTask -TaskName {PsQuote(TaskName)} -Action $action -Trigger $t
             if (Path.IsPathRooted(a.AppID) && File.Exists(a.AppID))
             {
                 var byPath = KnownApps.ByPath(a.AppID);
-                return new AppEntry { Name = a.Name, Path = Shorten(a.AppID), Args = byPath?.Args ?? "" };
+                return new AppEntry { Name = a.Name, Path = Shorten(a.AppID), Args = byPath?.Args ?? "",
+                                     Minimized = byPath?.Minimized ?? false };
             }
             if (a.AppID.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                 return new AppEntry { Name = a.Name, Path = a.AppID, Args = "" };
@@ -201,6 +202,7 @@ Register-ScheduledTask -TaskName {PsQuote(TaskName)} -Action $action -Trigger $t
         {
             var psi = new ProcessStartInfo(Environment.ExpandEnvironmentVariables(a.Path),
                                            Environment.ExpandEnvironmentVariables(a.Args ?? "")) { UseShellExecute = true };
+            if (a.Minimized) psi.WindowStyle = ProcessWindowStyle.Minimized;
             Process.Start(psi)?.Dispose();
         }
 

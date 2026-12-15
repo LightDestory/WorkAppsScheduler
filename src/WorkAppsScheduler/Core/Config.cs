@@ -14,8 +14,10 @@ namespace WorkAppsScheduler
         [DataMember(Order = 1)] public string Name { get; set; } = "";
         [DataMember(Order = 2)] public string Path { get; set; } = "";
         [DataMember(Order = 3)] public string Args { get; set; } = "";
+        /// <summary>Start with a minimized window.</summary>
+        [DataMember(Order = 4, EmitDefaultValue = false)] public bool Minimized { get; set; }
 
-        public AppEntry Clone() => new AppEntry { Name = Name, Path = Path, Args = Args };
+        public AppEntry Clone() => new AppEntry { Name = Name, Path = Path, Args = Args, Minimized = Minimized };
     }
 
     /// <summary>Settings shared with StartWorkApps.ps1 through StartWorkApps.config.json.</summary>

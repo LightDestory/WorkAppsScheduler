@@ -117,7 +117,7 @@ Buttons at the bottom:
 - **Uninstall** removes the task and deletes the install folder.
 - **Test a date** shows what would happen at any date and time, using the settings on screen. Nothing is started.
 
-Teams and Webex are set up to start minimized (`ms-teams.exe msteams:system-initiated` and `CiscoCollabHost.exe /minimized /autostartedWithWindows=true`), both as the default apps of a new installation and when you add them from the Start menu.
+Teams and Webex are set up to start minimized (`ms-teams.exe` with **Force start minimized** on, and `CiscoCollabHost.exe /minimized /autostartedWithWindows=true`), both as the default apps of a new installation and when you add them from the Start menu.
 
 **Language.** The app starts in the Windows display language, or in English when Windows uses another language. To change it, use the list next to the globe at the bottom of the side menu. The app switches at once; there is nothing to save, and the settings on screen are kept.
 
@@ -190,7 +190,7 @@ Defaults are at the top of the script. If `StartWorkApps.config.json` sits next 
   "YearlyDaysOff": ["03-19"],
   "SkipDates": ["2026-12-24", "2026-12-31"],
   "Apps": [
-    { "Name": "Microsoft Teams", "Path": "ms-teams.exe", "Args": "msteams:system-initiated" },
+    { "Name": "Microsoft Teams", "Path": "ms-teams.exe", "Args": "", "Minimized": true },
     { "Name": "Webex", "Path": "%LOCALAPPDATA%\\CiscoSparkLauncher\\CiscoCollabHost.exe", "Args": "/minimized /autostartedWithWindows=true" }
   ],
   "DelaySeconds": 10,
@@ -203,6 +203,7 @@ Defaults are at the top of the script. If `StartWorkApps.config.json` sits next 
 - `HolidayRegion`: the name of one of the add-on's regions (a city, a state), or `""`. Its holidays are skipped too.
 - `YearlyDaysOff`: dates as `MM-dd` that are off every year.
 - `Path` and `Args` may contain environment variables such as `%LOCALAPPDATA%`. `Path` can also be a command on the PATH, such as `ms-teams.exe`.
+- `Minimized`: optional, `true` starts the app with a minimized window (**Force start minimized** in the app). Use it when the program has no startup switch of its own to start minimized or in the tray.
 - Other Microsoft Store apps start through `explorer.exe shell:AppsFolder\<AppID>`. To find an AppID, run `Get-StartApps` in PowerShell.
 - If the file can't be read, the script logs a warning and uses its defaults, which start no apps.
 

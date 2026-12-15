@@ -4,8 +4,8 @@
       "name": "Microsoft Teams",
       "appId": "MSTeams_8wekyb3d8bbwe!MSTeams",
       "path": "ms-teams.exe",
-      "args": "msteams:system-initiated",
-      "default": true
+      "default": true,
+      "minimized": true
     },
     {
       "name": "Webex",

@@ -193,6 +193,8 @@
   "AppNameHint": "Par exemple : Outlook",
   "AppProgram": "Programme",
   "AppArgs": "Arguments",
+  "AppMinimized": "Forcer le démarrage en réduit",
+  "AppMinimizedHint": "Utile quand le programme n'a pas sa propre option de démarrage pour se lancer réduit ou dans la zone de notification.",
   "Optional": "Facultatif",
   "Browse": "Parcourir...",
   "ProgramFilter": "Programmes et raccourcis",

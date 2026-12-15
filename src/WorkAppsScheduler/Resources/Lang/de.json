@@ -192,6 +192,8 @@
   "AppNameHint": "Zum Beispiel: Outlook",
   "AppProgram": "Programm",
   "AppArgs": "Argumente",
+  "AppMinimized": "Minimierten Start erzwingen",
+  "AppMinimizedHint": "Nützlich, wenn das Programm keine eigene Startoption hat, um minimiert oder im Infobereich zu starten.",
   "Optional": "Optional",
   "Browse": "Durchsuchen...",
   "ProgramFilter": "Programme und Verknüpfungen",

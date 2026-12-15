@@ -192,6 +192,8 @@
   "AppNameHint": "Per esempio: Outlook",
   "AppProgram": "Programma",
   "AppArgs": "Argomenti",
+  "AppMinimized": "Forza avvio ridotto a icona",
+  "AppMinimizedHint": "Utile quando il programma non ha una propria opzione di avvio per partire ridotto a icona o nell'area di notifica.",
   "Optional": "Facoltativo",
   "Browse": "Sfoglia...",
   "ProgramFilter": "Programmi e collegamenti",

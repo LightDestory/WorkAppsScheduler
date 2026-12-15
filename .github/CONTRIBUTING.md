@@ -170,8 +170,8 @@ Some apps start minimized only when launched with a specific command or switch. 
   "name": "Microsoft Teams",
   "appId": "MSTeams_8wekyb3d8bbwe!MSTeams",
   "path": "ms-teams.exe",
-  "args": "msteams:system-initiated",
-  "default": true
+  "default": true,
+  "minimized": true
 }
 ```
 
@@ -182,8 +182,9 @@ Some apps start minimized only when launched with a specific command or switch. 
 | `args` | Optional. Arguments, for example the switch that starts the app minimized. |
 | `appId` | Optional. The app's Start menu AppID (see `Get-StartApps`). When you pick that app in **Add from Start menu**, `path` and `args` are used instead, and its icon is shown for a bare command. |
 | `default` | Optional. `true` adds the app to the startup apps of a new installation. |
+| `minimized` | Optional. `true` starts the app with a minimized window, for apps that have no start-minimized switch. |
 
-An app picked from the Start menu by its file path gets `args` when the path's file name matches the file name of `path`. Entries only apply when an app is added; apps already in the settings keep what they have.
+An app picked from the Start menu by its file path gets `args` and `minimized` when the path's file name matches the file name of `path`. Entries only apply when an app is added; apps already in the settings keep what they have.
 
 A good way to find an app's own start-minimized command is its "start with Windows" entry: the `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` registry key, or a shortcut in the Startup folder.
 

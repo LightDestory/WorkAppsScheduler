@@ -33,7 +33,8 @@ $YearlyDaysOff = @()
 $SkipDates = @()
 
 # Apps to launch, from the settings file only: none without it. Each one has
-#   Path = exe, shortcut .lnk, URL or a command on the PATH (ms-teams.exe), Args = optional arguments
+#   Path = exe, shortcut .lnk, URL or a command on the PATH (ms-teams.exe), Args = optional arguments,
+#   Minimized = optional, true starts it with a minimized window
 $Apps = @()
 
 # Seconds to wait after sign-in before launching (lets Windows settle)
@@ -223,11 +224,12 @@ foreach ($app in $Apps) {
     $argz = [Environment]::ExpandEnvironmentVariables([string]$app.Args)
     $label = if ($app.Name) { "$($app.Name) ($path)" } else { $path }
     if ($DryRun) { Log "Would start: $label $argz"; continue }
+    $window = if ($app.Minimized -eq $true) { 'Minimized' } else { 'Normal' }
     try {
         if ($argz) {
-            Start-Process -FilePath $path -ArgumentList $argz -ErrorAction Stop
+            Start-Process -FilePath $path -ArgumentList $argz -WindowStyle $window -ErrorAction Stop
         } else {
-            Start-Process -FilePath $path -ErrorAction Stop
+            Start-Process -FilePath $path -WindowStyle $window -ErrorAction Stop
         }
         Log "Started: $label"
     } catch {

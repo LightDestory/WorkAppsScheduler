@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Interop;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
@@ -13,6 +14,10 @@ namespace WorkAppsScheduler
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+
+            // Draw on the CPU: GPU rendering loads the graphics driver into the process (its shader compiler and
+            // per-page textures), which took 120-200 MB instead of about 70 MB for this simple window
+            RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
 
             // Hidden options, used for previews:  --theme=light|dark  --lang=en|it|...  --page=0..4  --height=px  --dialog=...  --screenshot=file.png
             string Arg(string name) => e.Args.Where(a => a.StartsWith("--" + name + "=", StringComparison.OrdinalIgnoreCase))

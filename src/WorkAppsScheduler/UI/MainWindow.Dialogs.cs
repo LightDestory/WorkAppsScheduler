@@ -116,6 +116,12 @@ namespace WorkAppsScheduler
             var name = new TextBox { Text = existing?.Name ?? "", Tag = Loc.T("AppNameHint") };
             var path = new TextBox { Text = existing?.Path ?? "", Tag = @"C:\Program Files\...\app.exe" };
             var args = new TextBox { Text = existing?.Args ?? "", Tag = Loc.T("Optional") };
+            var minimized = new CheckBox
+            {
+                Style = (Style)FindResource("ToggleSwitch"), IsChecked = existing?.Minimized ?? false,
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+            System.Windows.Automation.AutomationProperties.SetName(minimized, Loc.T("AppMinimized"));
             var browse = new Button { Content = Loc.T("Browse"), Margin = new Thickness(8, 0, 0, 0) };
             browse.Click += (s, e) =>
             {
@@ -141,6 +147,16 @@ namespace WorkAppsScheduler
             body.Children.Add(pathRow);
             body.Children.Add(Label(Loc.T("AppArgs"), 14));
             body.Children.Add(args);
+            var minimizedRow = new DockPanel { Margin = new Thickness(0, 14, 0, 0) };
+            DockPanel.SetDock(minimized, Dock.Right);
+            minimizedRow.Children.Add(minimized);
+            minimizedRow.Children.Add(new TextBlock { Text = Loc.T("AppMinimized"), VerticalAlignment = VerticalAlignment.Center });
+            body.Children.Add(minimizedRow);
+            body.Children.Add(new TextBlock
+            {
+                Style = (Style)FindResource("Caption"), Margin = new Thickness(0, 4, 0, 0),
+                TextWrapping = TextWrapping.Wrap, Text = Loc.T("AppMinimizedHint"),
+            });
             body.Children.Add(new TextBlock
             {
                 Style = (Style)FindResource("Caption"), Margin = new Thickness(0, 12, 0, 0),
@@ -153,7 +169,7 @@ namespace WorkAppsScheduler
             if (r != DialogChoice.Primary) return null;
             string n = name.Text.Trim();
             if (n.Length == 0) n = System.IO.Path.GetFileNameWithoutExtension(Environment.ExpandEnvironmentVariables(path.Text.Trim()));
-            return new AppEntry { Name = n, Path = path.Text.Trim(), Args = args.Text.Trim() };
+            return new AppEntry { Name = n, Path = path.Text.Trim(), Args = args.Text.Trim(), Minimized = minimized.IsChecked == true };
         }
 
         // ================================================================== Start menu picker

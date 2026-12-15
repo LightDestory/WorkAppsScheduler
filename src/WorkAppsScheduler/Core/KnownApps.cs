@@ -24,11 +24,13 @@ namespace WorkAppsScheduler
         [DataMember(Name = "args", Order = 4, EmitDefaultValue = false)] public string Args { get; set; }
         /// <summary>Included in the startup apps of a new installation.</summary>
         [DataMember(Name = "default", Order = 5, EmitDefaultValue = false)] public bool Default { get; set; }
+        /// <summary>Start with a minimized window, for apps that have no start-minimized switch.</summary>
+        [DataMember(Name = "minimized", Order = 6, EmitDefaultValue = false)] public bool Minimized { get; set; }
 
         public string FileName => System.IO.Path.GetFileName(Environment.ExpandEnvironmentVariables(Path ?? ""));
 
         public AppEntry ToEntry(string name = null) =>
-            new AppEntry { Name = name ?? Name ?? "", Path = Path ?? "", Args = Args ?? "" };
+            new AppEntry { Name = name ?? Name ?? "", Path = Path ?? "", Args = Args ?? "", Minimized = Minimized };
     }
 
     [DataContract]
